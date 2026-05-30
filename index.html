@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
@@ -250,6 +250,78 @@ section{padding:100px 28px;position:relative;}
   border:1px solid var(--border-light);transition:all 0.15s;letter-spacing:-0.01em;
 }
 .skill-card:hover .sk-tag{background:var(--blue-light);color:var(--blue);border-color:var(--blue-mid);}
+.sk-tag.highlight{
+  background:linear-gradient(135deg,#E8F1FB,#D1E8FF);
+  color:var(--blue);border-color:var(--blue-mid);
+  font-weight:600;
+  position:relative;
+}
+.sk-tag.highlight::before{
+  content:'★';font-size:0.5rem;margin-right:3px;
+  color:var(--blue);vertical-align:middle;
+}
+/* Skills highlight banner */
+.skills-highlight{
+  display:flex;flex-wrap:wrap;gap:10px;
+  padding:20px 24px;
+  background:var(--blue-light);
+  border:1px solid var(--blue-mid);
+  border-radius:var(--radius-lg);
+  margin-bottom:28px;
+  align-items:center;
+}
+.skills-highlight-label{
+  font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--blue);margin-right:4px;white-space:nowrap;
+}
+.sh-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:0.8125rem;font-weight:600;color:var(--blue);
+  padding:6px 14px;background:#fff;border:1.5px solid var(--blue-mid);
+  border-radius:980px;letter-spacing:-0.01em;
+  box-shadow:var(--shadow-sm);transition:all 0.2s;
+}
+.sh-chip:hover{background:var(--blue);color:#fff;transform:scale(1.04);}
+.sh-chip svg{flex-shrink:0;}
+/* Resume button */
+.btn-resume{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;
+  background:#fff;
+  color:var(--blue);
+  border:1.5px solid var(--blue-mid);
+  border-radius:980px;
+  font-size:0.9375rem;font-weight:600;letter-spacing:-0.01em;
+  text-decoration:none;
+  transition:all 0.2s var(--ease-out);
+  box-shadow:var(--shadow-sm);
+}
+.btn-resume:hover{background:var(--blue-light);border-color:var(--blue);transform:scale(1.02);box-shadow:var(--shadow-md);}
+.btn-resume svg{transition:transform 0.2s;}
+.btn-resume:hover svg{transform:translateY(1px);}
+/* Nav resume link */
+.nav-resume{
+  font-size:0.8125rem;font-weight:500;padding:6px 14px;
+  border:1px solid var(--blue-mid);color:var(--blue);border-radius:980px;
+  text-decoration:none;letter-spacing:-0.01em;
+  transition:all 0.2s;display:flex;align-items:center;gap:6px;
+  background:var(--blue-light);
+}
+.nav-resume:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+/* Resume section banner in contact */
+.resume-cta-box{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:24px 32px;
+  background:linear-gradient(135deg,var(--blue-light),#EEF5FF);
+  border:1px solid var(--blue-mid);
+  border-radius:var(--radius-xl);
+  margin-top:20px;
+  margin-bottom:32px;
+}
+.resume-cta-text{}
+.resume-cta-title{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:4px;letter-spacing:-0.01em;}
+.resume-cta-sub{font-size:0.8125rem;color:var(--text-secondary);}
+@media(max-width:600px){.resume-cta-box{flex-direction:column;text-align:center;}}
 
 /* ─── PROJECTS ─── */
 .projects-section{background:var(--bg);}
@@ -456,7 +528,13 @@ footer p{font-size:0.8125rem;color:var(--text-tertiary);}
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="mailto:yashgurhar23@gmail.com" class="nav-cta">Hire Me</a>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="Yashvendra_Singh_Resume.pdf" download="Yashvendra_Singh_Resume.pdf" class="nav-resume">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Resume
+    </a>
+    <a href="mailto:yashugurhar23@gmail.com" class="nav-cta">Hire Me</a>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -464,34 +542,38 @@ footer p{font-size:0.8125rem;color:var(--text-tertiary);}
   <div class="hero-mesh"></div>
   <div class="hero-badge">
     <div class="hero-badge-dot">✓</div>
-    Available for full-time roles &amp; internships
+    Currently Interning at QSpider · Open to Roles
   </div>
   <p class="hero-eyebrow">Java Full Stack Developer</p>
-  <h1 class="hero-name">Yashvendra <span class="hero-name-italic">Singh.</span></h1>
+  <h1 class="hero-name">Yashvendra <span class="hero-name-italic">Singh</span></h1>
   <p class="hero-title">
-    Spring Boot · React.js · PostgreSQL · REST API<br>
+    Spring Boot · Spring MVC · React.js · PostgreSQL · REST API<br>
     <span style="color:var(--text-tertiary);font-size:0.9em;">B.Tech CSE · Aligarh, India</span>
   </p>
   <div class="hero-actions">
     <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="https://drive.google.com/file/d/1sGmkAHqtTK0XptVD_JgcOaYjnibYblq8/view?usp=drive_link" download="https://drive.google.com/file/d/1sGmkAHqtTK0XptVD_JgcOaYjnibYblq8/view?usp=drive_link" class="btn-resume">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Resume
+    </a>
     <a href="#contact" class="btn-secondary">Get in Touch</a>
   </div>
   <div class="hero-stats">
     <div class="hstat">
-      <div class="hstat-val">4+</div>
-      <div class="hstat-lbl">Projects Built</div>
+      <div class="hstat-val">15+</div>
+      <div class="hstat-lbl">Projects Deployed</div>
     </div>
     <div class="hstat">
-      <div class="hstat-val">3</div>
+      <div class="hstat-val">4</div>
       <div class="hstat-lbl">Internships</div>
     </div>
     <div class="hstat">
-      <div class="hstat-val">3</div>
-      <div class="hstat-lbl">Certifications</div>
+      <div class="hstat-val">2</div>
+      <div class="hstat-lbl">IBM Certifications</div>
     </div>
     <div class="hstat">
       <div class="hstat-val">2025</div>
-      <div class="hstat-lbl">Graduating</div>
+      <div class="hstat-lbl">B.Tech Graduate</div>
     </div>
   </div>
 </section>
@@ -556,15 +638,35 @@ footer p{font-size:0.8125rem;color:var(--text-tertiary);}
   <div class="section-wrap">
     <p class="section-label reveal">Tech Stack</p>
     <h2 class="section-heading reveal d1">Tools I trust <em>in production.</em></h2>
+    <div class="skills-highlight reveal d2">
+      <span class="skills-highlight-label">⭐ Highlighted Skills</span>
+      <span class="sh-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Postman
+      </span>
+      <span class="sh-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Spring Boot
+      </span>
+      <span class="sh-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        Spring Framework
+      </span>
+      <span class="sh-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        REST API
+      </span>
+    </div>
     <div class="skills-grid">
       <div class="skill-card reveal">
         <div class="sk-icon-wrap si-blue">☕</div>
         <div class="sk-name">Backend</div>
         <div class="sk-tags">
           <span class="sk-tag">Java</span>
-          <span class="sk-tag">Spring Boot</span>
+          <span class="sk-tag highlight">Spring Boot</span>
+          <span class="sk-tag highlight">Spring Framework</span>
+          <span class="sk-tag highlight">REST API</span>
           <span class="sk-tag">Hibernate</span>
-          <span class="sk-tag">REST API</span>
           <span class="sk-tag">Firebase</span>
         </div>
       </div>
@@ -590,8 +692,9 @@ footer p{font-size:0.8125rem;color:var(--text-tertiary);}
       </div>
       <div class="skill-card reveal d3">
         <div class="sk-icon-wrap si-purple">🛠️</div>
-        <div class="sk-name">Tools & Concepts</div>
+        <div class="sk-name">Tools & Testing</div>
         <div class="sk-tags">
+          <span class="sk-tag highlight">Postman</span>
           <span class="sk-tag">Git</span>
           <span class="sk-tag">GitHub</span>
           <span class="sk-tag">Vercel</span>
@@ -720,30 +823,39 @@ footer p{font-size:0.8125rem;color:var(--text-tertiary);}
       </div>
       <div class="timeline">
         <div class="tl-item reveal">
-          <div class="tl-dot-wrap"><div class="tl-dot">☕</div></div>
+          <div class="tl-dot-wrap"><div class="tl-dot">💼</div></div>
           <div class="tl-content">
-            <div class="tl-label"> Jul 2025</div>
-            <div class="tl-title">Java Programming Internship</div>
-            <div class="tl-company">Qspiders · Offline</div>
-            <div class="tl-desc">Hands-on Java programming training covering core and advanced Java concepts, object-oriented design, and application development best practices in an offline, instructor-led environment.</div>
+            <div class="tl-label">Feb 2026 – Present</div>
+            <div class="tl-title">Software Developer Intern</div>
+            <div class="tl-company">QSpider</div>
+            <div class="tl-desc">Developing production-ready Java Full Stack modules using Spring Boot and React.js. Designing and consuming RESTful APIs with proper error handling and HTTP status management. Participating in code reviews, sprint planning, and collaborative Git-based workflows.</div>
           </div>
         </div>
         <div class="tl-item reveal d1">
-          <div class="tl-dot-wrap"><div class="tl-dot">💻</div></div>
+          <div class="tl-dot-wrap"><div class="tl-dot">🎓</div></div>
           <div class="tl-content">
-            <div class="tl-label"> Mar 2024</div>
-            <div class="tl-title">Frontend Programming Internship</div>
-            <div class="tl-company">IBM · Virtual Program</div>
-            <div class="tl-desc">Frontend development internship through IBM's virtual program, focusing on HTML, CSS, JavaScript, and modern web development practices. Earned IBM certification upon completion.</div>
+            <div class="tl-label">Aug 2025 – Jan 2026</div>
+            <div class="tl-title">Offline Internship & Training</div>
+            <div class="tl-company">QSpider</div>
+            <div class="tl-desc">Completed a structured 6-month offline Full Stack Java training program covering enterprise-level development. Built multiple hands-on projects using Core Java, Spring Boot, Hibernate, MySQL, PostgreSQL, React.js. Received mentorship on debugging strategies, code quality, and real-world engineering practices.</div>
           </div>
         </div>
         <div class="tl-item reveal d2">
-          <div class="tl-dot-wrap"><div class="tl-dot">📊</div></div>
+          <div class="tl-dot-wrap"><div class="tl-dot">☕</div></div>
           <div class="tl-content">
-            <div class="tl-label"> Mar 2023</div>
-            <div class="tl-title">Data Science Internship</div>
-            <div class="tl-company">Cetpa Infotech</div>
-            <div class="tl-desc">Exposure to data science workflows, analysis techniques, and tooling — broadening technical understanding beyond full-stack development into the data domain.</div>
+            <div class="tl-label">2024</div>
+            <div class="tl-title">Java Programming Intern (Virtual)</div>
+            <div class="tl-company">IBM</div>
+            <div class="tl-desc">Developed and tested Core Java programs covering data structures, algorithms, OOPs, exception handling, and file I/O. Completed project-based assessments validating applied Java knowledge. Earned IBM Java Programming Certification.</div>
+          </div>
+        </div>
+        <div class="tl-item reveal d3">
+          <div class="tl-dot-wrap"><div class="tl-dot">🌐</div></div>
+          <div class="tl-content">
+            <div class="tl-label">2024</div>
+            <div class="tl-title">Frontend Development Intern (Virtual)</div>
+            <div class="tl-company">IBM</div>
+            <div class="tl-desc">Designed and implemented responsive web interfaces using HTML5, CSS3, and JavaScript with cross-browser compatibility. Applied web accessibility standards and UI/UX best practices. Earned IBM HTML & CSS Certification.</div>
           </div>
         </div>
       </div>
@@ -757,25 +869,42 @@ footer p{font-size:0.8125rem;color:var(--text-tertiary);}
 <section class="certs-section" id="certifications">
   <div class="section-wrap">
     <p class="section-label reveal">Credentials</p>
-    <h2 class="section-heading reveal d1">Certifications.</h2>
+    <h2 class="section-heading reveal d1">Certifications <em>&amp; achievements.</em></h2>
     <div class="certs-grid">
       <div class="cert-card reveal">
-        <div class="cert-icon">🌐</div>
-        <div class="cert-name">Web Technology</div>
-        <div class="cert-org">GeeksforGeeks</div>
-        <div class="cert-date">November / December 2023</div>
-      </div>
-      <div class="cert-card reveal d1">
         <div class="cert-icon">📄</div>
-        <div class="cert-name">HTML & CSS</div>
+        <div class="cert-name">HTML &amp; CSS Certification</div>
         <div class="cert-org">IBM</div>
         <div class="cert-date">March 2024</div>
       </div>
+      <div class="cert-card reveal d1">
+        <div class="cert-icon">☕</div>
+        <div class="cert-name">Java Programming Certification</div>
+        <div class="cert-org">IBM</div>
+        <div class="cert-date">2024</div>
+      </div>
       <div class="cert-card reveal d2">
-        <div class="cert-icon">💻</div>
-        <div class="cert-name">Web Development</div>
-        <div class="cert-org">CODSOFT</div>
-        <div class="cert-date">August / September 2024</div>
+        <div class="cert-icon">🏆</div>
+        <div class="cert-name">Selected for QSpider Internship</div>
+        <div class="cert-org">Top Performer — 6-month Training</div>
+        <div class="cert-date">Feb 2026</div>
+      </div>
+    </div>
+    <!-- Achievements strip -->
+    <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;">
+      <div class="reveal d1" style="padding:18px 24px;background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:var(--radius-lg);display:flex;gap:14px;align-items:flex-start;">
+        <span style="font-size:1.2rem;flex-shrink:0;">🎯</span>
+        <div>
+          <div style="font-size:0.9375rem;font-weight:600;color:var(--text);margin-bottom:3px;letter-spacing:-0.01em;">3 Full-Stack Projects Delivered End-to-End</div>
+          <div style="font-size:0.8125rem;color:var(--text-secondary);">Covered requirements, design, implementation, and deployment across Smart Issue Board, Hospital Management System, and Student Management System.</div>
+        </div>
+      </div>
+      <div class="reveal d2" style="padding:18px 24px;background:#E8F7EE;border:1px solid #B7DFCA;border-radius:var(--radius-lg);display:flex;gap:14px;align-items:flex-start;">
+        <span style="font-size:1.2rem;flex-shrink:0;">⚡</span>
+        <div>
+          <div style="font-size:0.9375rem;font-weight:600;color:var(--text);margin-bottom:3px;letter-spacing:-0.01em;">Agile & Professional Engineering Practices</div>
+          <div style="font-size:0.8125rem;color:var(--text-secondary);">Hands-on exposure to sprint reviews, peer code reviews, iterative development cycles, and SDLC methodologies at QSpider.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -828,26 +957,37 @@ footer p{font-size:0.8125rem;color:var(--text-tertiary);}
       <p class="contact-sub reveal d2">Open to full-time roles, internships, and collaborative projects. I'd love to hear from you.</p>
       <div class="contact-card reveal d2">
         <div class="contact-email-label">Email</div>
-        <a href="mailto:yashgurhar23@gmail.com" class="contact-email">yashgurhar23@gmail.com</a>
+        <a href="mailto:yashugurhar23@gmail.com" class="contact-email">yashugurhar23@gmail.com</a>
         <div class="contact-phone">+91 72481 01591</div>
         <div class="contact-divider"></div>
         <div class="contact-location">📍 Sindhauli, GT Road, Aligarh, Uttar Pradesh, India</div>
+      </div>
+      <!-- Resume download CTA -->
+      <div class="resume-cta-box reveal d3">
+        <div class="resume-cta-text">
+          <div class="resume-cta-title">📄 Download My Resume</div>
+          <div class="resume-cta-sub">Full CV with work experience, projects, skills & certifications — PDF format, ATS-friendly.</div>
+        </div>
+        <a href="Yashvendra_Singh_Resume.pdf" download="Yashvendra_Singh_Resume.pdf" class="btn-resume" style="white-space:nowrap;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </a>
       </div>
       <div class="soc-grid reveal d3">
         <a href="https://github.com/YashThakur2300" target="_blank" class="soc-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
           GitHub
         </a>
-        <a href="https://www.linkedin.com/in/yashvendra-singh-85583622" target="_blank" class="soc-btn">
+        <a href="www.linkedin.com/in/yashvendra-singh-855836223" target="_blank" class="soc-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           LinkedIn
         </a>
-        <a href="mailto:yashgurhar23@gmail.com" class="soc-btn">
+        <a href="mailto:yashugurhar23@gmail.com" class="soc-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           Email
         </a>
       </div>
-      <a href="mailto:yashgurhar23@gmail.com" class="btn-primary reveal d4" style="display:inline-flex;align-items:center;gap:8px;">
+      <a href="mailto:yashugurhar23@gmail.com" class="btn-primary reveal d4" style="display:inline-flex;align-items:center;gap:8px;">
         Send a Message
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
